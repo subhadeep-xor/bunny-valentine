@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Reasons Why</title>
+    <style>
+        /* --- 1. CRITICAL VARIABLES (Defined Locally) --- */
+        :root {
+            --primary: #ff4d6d;   /* Dark Pink */
+            --secondary: #ffb6c1; /* Light Pink */
+            --cream: #fff5e4;     /* Background Cream */
+            --dark: #333333;      /* Text Color */
+        }
+
+        /* --- 2. GLOBAL RESET --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--cream), var(--secondary));
+            min-height: 100vh;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        h2 { color: var(--primary); margin-top: 20px; }
+        
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .btn {
+            background: white;
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        /* --- 3. THE GRID SYSTEM --- */
+        .reasons-grid {
+            display: grid;
+            /* This forces small square columns approx 70px wide */
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 8px;
+            padding-bottom: 40px;
+            margin-top: 20px;
+        }
+
+        /* --- 4. FLIP CARD PHYSICS (The Important Part) --- */
+        .flip-card {
+            background-color: transparent;
+            aspect-ratio: 1 / 1; /* Forces Perfect Square */
+            perspective: 1000px; /* 3D Effect */
+            cursor: pointer;
+            height: 100%; /* Ensures it fills grid cell */
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        /* The Javascript toggle class */
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Common style for Front and Back */
+        .flip-front, .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Safari Fix */
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            padding: 5px;
+        }
+
+        /* FRONT: White box with Number */
+        .flip-front {
+            background-color: #ffffff;
+            color: var(--primary); /* Pink Number */
+            border: 2px solid var(--secondary);
+            font-weight: 800;
+            font-size: 1.2rem;
+            z-index: 2;
+        }
+
+        /* BACK: Pink box with Text */
+        .flip-back {
+            background-color: var(--primary);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 0.6rem; /* Small text for small box */
+            line-height: 1.1;
+            font-weight: 500;
+            word-wrap: break-word;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>100 Reasons Why</h2>
+        <p>Tap any tile to flip it! ❤️</p>
+        
+        <div class="reasons-grid" id="grid">
+            </div>
+
+        <a href="dashboard.html" class="btn">Back to Dashboard</a>
+    </div>
+
+    <script>
+        // --- DATA: Short Phrases that fit in small boxes ---
+        const reasonsList = [
+            "Your Smile", "Your Laugh", "Your Eyes", "Your Kindness", "Your Hugs",
+            "Your Scent", "Your Jokes", "Your Style", "Your Voice", "Your Kiss",
+            "Your Soul", "Your Brain", "Your Heart", "Your Touch", "Your Face",
+            "Your Support", "Your Love", "Your Calm", "Your Fire", "Your Light",
+            "Safe Place", "My Home", "My Joy", "My Peace", "My Rock",
+            "Best Friend", "Soulmate", "Partner", "My World", "My Life",
+            "Cute Sneezes", "Sleepy Voice", "Morning Texts", "Late Talks", "Our Trips",
+            "Inside Jokes", "Good Vibes", "Pure Magic", "True Love", "Loyalty",
+            "Understanding", "Patience", "Respect", "Trust", "Growth",
+            "Dreamer", "Believer", "Fighter", "Winner", "Angel",
+            "Gorgeous", "Beautiful", "Pretty", "Sexy", "Hot",
+            "Everything", "Always", "Forever", "Endless", "Timeless",
+            "Soft Hands", "Warm Skin", "Your Gaze", "Your Walk", "Your Dance",
+            "No Drama", "Just Us", "We Fit", "Perfect Match", "Destiny",
+            "You Listen", "You Care", "You Give", "You Help", "You Heal",
+            "Sunshine", "Moonlight", "Starlight", "My Sky", "My Ocean",
+            "First Date", "First Kiss", "Our Song", "Our Story", "Our Future",
+            "Adventure", "Laughter", "Cuddles", "Comfort", "Warmth",
+            "I Choose You", "I Need You", "I Want You", "Only You", "Just You",
+            "Day One", "Today", "Tomorrow", "Always", "I LOVE YOU"
+        ];
+
+        // --- GENERATOR LOGIC ---
+        const grid = document.getElementById('grid');
+
+        for (let i = 0; i < 100; i++) {
+            const card = document.createElement('div');
+            card.classList.add('flip-card');
+            
+            // Fallback text if list runs short
+            const text = reasonsList[i] ? reasonsList[i] : "Love You";
+
+            card.innerHTML = `
+                <div class="flip-inner">
+                    <div class="flip-front">${i + 1}</div>
+                    <div class="flip-back">${text}</div>
+                </div>
+            `;
+
+            // Simple Click Event
+            card.onclick = function() {
+                this.classList.toggle('flipped');
+            };
+
+            grid.appendChild(card);
+        }
+    </script>
+</body>
+</html>
